@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Parallax | Interactive Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tooplate-living-parallax.css">
+<!--
+
+Tooplate 2150 Living Parallax
+
+https://www.tooplate.com/view/2150-living-parallax
+
+Free HTML CSS Template
+
+-->
+</head>
+<body>
+    <!-- UI Toggle Button - Always Visible -->
+    <button class="ui-toggle-btn" id="uiToggleBtn" aria-label="Toggle UI Visibility">
+        <svg viewBox="0 0 24 24" id="eyeIcon">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+
+    <!-- Header -->
+    <header class="ui-element">
+        <div class="logo">NOVEL NOOK</div>
+        <nav id="mainNav">
+            <a onclick="openOverlay('login')">Login</a>
+            <a onclick="openOverlay('register')">Register</a>
+            <a onclick="openOverlay('about')">About</a>
+            <a onclick="openOverlay('testimonials')">Novels</a>
+            <a onclick="openOverlay('contact')">Contact</a>
+            <button class="fullscreen-btn" id="fullscreenBtn" aria-label="Toggle Fullscreen">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+            </button>
+        </nav>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Slider -->
+    <div class="slider-wrapper">
+        <div class="slider-container" id="slider">
+            <!-- Slide 1 -->
+            <div class="slide active" data-index="0">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book.jpeg" alt="Mountains" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Education Ebooks</h2>
+                    <p>Where earth touches the sky in perfect harmony, creating breathtaking vistas</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" data-index="1">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book2.jpg" alt="Forest" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Business & Money <br> Ebooks/h2>
+                    <p>Nature's secrets hidden in emerald depths, where tranquility meets adventure</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" data-index="2">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book3.jpg" alt="Ocean" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Self & Motivation <br> Ebooks</h2>
+                    <p>Endless horizons where waves meet wonder, painting the perfect escape</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide" data-index="3">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book4.jpg" alt="Sunset" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Technology</h2>
+                    <p>When the world glows with magical light, transforming every moment</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide" data-index="4">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book5.jpg" alt="Flowers" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Fition & storytelling</h2>
+                    <p>Life awakens in vibrant colors, celebrating nature's renewal</p>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide" data-index="5">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book6.jpg" alt="Desert" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Niche Guides</h2>
+                    <p>Endless dunes sculpted by wind and time, a landscape of pure beauty</p>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide" data-index="6">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book7.jpg" alt="Waterfall" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Creative Art & Skills</h2>
+                    <p>Cascading power and grace, where water carves its eternal path</p>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide" data-index="7">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book8.jpg" alt="Wildlife" >
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Religious & Spirtual</h2>
+                    <p>Nature's inhabitants in their pristine habitat, untamed and free</p>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="slide" data-index="8">
+                <div class="parallax-layer background-layer">
+                    <img src="images/book9.jpg" alt="Mountain Peak">
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Career & Job Preparation</h2>
+                    <p>Standing above the clouds, where adventure meets achievement</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-arrow prev ui-element">‹</div>
+            <div class="nav-arrow next ui-element">›</div>
+
+            <!-- Dots -->
+            <div class="dots-container ui-element">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+                <span class="dot" data-slide="4"></span>
+                <span class="dot" data-slide="5"></span>
+                <span class="dot" data-slide="6"></span>
+                <span class="dot" data-slide="7"></span>
+                <span class="dot" data-slide="8"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Parallax Shapes -->
+    <div class="parallax-shape shape-1 ui-element"></div>
+    <div class="parallax-shape shape-2 ui-element"></div>
+
+    <!-- Play/Pause Button -->
+    <button class="play-pause-btn ui-element" id="playPauseBtn" aria-label="Play/Pause Slideshow">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+        </svg>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container ui-element">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Duration Controls -->
+    <div class="duration-controls ui-element">
+        <button class="duration-btn" id="decreaseDuration" aria-label="Decrease Duration">−</button>
+        <div class="duration-display" id="durationDisplay">5<span>s</span></div>
+        <button class="duration-btn" id="increaseDuration" aria-label="Increase Duration">+</button>
+    </div>
+
+    <!-- About Overlay -->
+    <div class="overlay" id="aboutOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('about')">×</button>
+            <h2>About Us</h2>
+            <p>Welcome to DigitalShelf, your go-to destination for high-impact eBooks across business, self-growth, and lifestyle. We believe the right book at the right time can unlock potential, transform mindsets, and spark real change.</p>
+            <p>Our mission is to empower individuals and entrepreneurs with knowledge that is practical, actionable, and inspiring. Each eBook is carefully selected or created by experts to ensure that you're getting quality insights and strategies that you can apply instantly in your journey.</p>
+            <p>Whether you're scaling a startup, looking to build passive income, or improve your health and relationships — there's an eBook tailored for you. Our library spans topics like finance, productivity, tech skills, wellness, spirituality, marketing, and personal development.</p>
+            <p>Need to master digital tools faster? Explore our bestselling eBooks on freelancing, AI, and content creation. Want to boost your mindset? Dive into our habit-building, goal-setting, and faith-based collections that bring transformation from the inside out.</p>
+            <p>Each purchase gives you lifetime access, multi-device compatibility, and free future updates — because we believe in growth without limits.</p>
+            <p>Take back your focus with time-management eBooks or unlock creative flow with our writing prompts and journaling guides. Start your hustle with step-by-step business blueprints or grow your audience with modern marketing eBooks.</p>
+            <p>DigitalShelf is more than just a store — it’s your personal learning hub. We’re constantly adding fresh titles, listening to our readers’ needs, and collaborating with authors who understand your world.</p>
+            <p>All resources are downloadable instantly, secure, and DRM-free. Plus, we offer bundled deals, referral discounts, and even custom-curated libraries for teams, churches, or schools.</p>
+            <p>Knowledge builds freedom. Join thousands of learners and creators who trust DigitalShelf to fuel their next big move. Your future is one page away.</p>
+            <img src="images/book9.jpg" alt="Mountain landscape" class="overlay-image">
+        </div>
+    </div>
+
+    <!-- Testimonials Overlay -->
+    <div class="overlay" id="testimonialsOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('testimonials')">×</button>
+            <h2>Novels</h2>
+            
+            <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"This gallery is absolutely stunning! The parallax effect adds such an immersive quality to the images. I found myself scrolling through multiple times just to experience the smooth transitions and beautiful photography."</p>
+                <p class="author">Sarah Mitchell, Photography Enthusiast</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For purchase</a>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"As a web designer, I'm always looking for inspiration. This gallery perfectly balances aesthetics with functionality. The responsive design works flawlessly on all my devices, and the user experience is simply outstanding."</p>
+                <p class="author">James Rodriguez, Web Designer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1" >Contact us for purchase</a>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"I've seen many photo galleries online, but none compare to this one. The attention to detail, the smooth animations, and the curated selection of images make this a truly memorable experience. Highly recommended!"</p>
+                <p class="author">Emily Chen, Creative Director</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase </a>
+            </div>
+
+            <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+              <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+              <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+              <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+              <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+              <div class="testimonial-card">
+                <img src="images/book3.jpg" alt="Ocean">
+                <p>"The combination of stunning visuals and innovative technology creates something truly special. Each image feels alive with the parallax movement. It's like stepping into the photographs themselves."</p>
+                <p class="author">Michael Thompson, Nature Photographer</p>
+                <a href="https://wa.me/message/WBGST6YO6E5RG1">Contact Us For Purchase</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Overlay -->
+<div class="overlay" id="registerOverlay">
+  <div class="overlay-content">
+    <button class="close-btn" onclick="closeOverlay('register')">×</button>
+    <h2>Create an Account</h2>
+    <p>Sign up to access exclusive features and stay updated.</p>
+
+    <form class="register-form" onsubmit="handleRegister(event)">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Your full name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="your.email@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create a password" required>
+
+      <label>Confirm Password</label>
+      <input type="password" name="confirmPassword" placeholder="Confirm your password" required>
+
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+
+    <div class="register-help">
+      <p>Already have an account? <a  onclick="switchToLogin('login')">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+    <!-- Login Overlay -->
+<div class="overlay" id="loginOverlay">
+    <div class="overlay-content">
+        <button class="close-btn" onclick="closeOverlay('login')">×</button>
+        <h2>Login</h2>
+        <p>Welcome back! Enter your credentials to access your account.</p>
+        
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your.email@example.com" required>
+            
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+        
+        <div class="login-help">
+            <p>Don't have an account? <a href="#">Register here</a></p>
+            <p><a href="#">Forgot your password?</a></p>
+         </div>
+      </div>
+     </div>
+
+    <!-- Contact Overlay -->
+    <div class="overlay" id="contactOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('contact')">×</button>
+            <h2>Contact Us</h2>
+            <p>Have a question or want to collaborate? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>
+            
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Your name" required>
+                
+                <label>Email</label>
+                <input type="email" name="email" placeholder="your.email@example.com" required>
+                
+                <label>Subject</label>
+                <input type="text" name="subject" placeholder="What's this about?" required>
+                
+                <label>Message</label>
+                <textarea name="message" placeholder="Tell us more..." required></textarea>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            
+            <div class="contact-address">
+                <h3>Visit Us</h3>
+                <a href="https://wa.me/yourphonenumber" target="_blank">
+                 <i class="fab fa-whatsapp" style="font-size: 24px; color: #25D366;"></i></a>
+                 <br>
+                <a href="tel:+254702 750521">+254702 750521</a> | <a href="yremohlusi@gmail.com">yremohlusi@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Overlay -->
+    <div class="overlay" id="privacyOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('privacy')">×</button>
+            <h2>Privacy Policy</h2>
+            <p>At Novel Nook, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy outlines how we collect, use, and safeguard your data when you visit our website.</p>
+            
+            <p><strong>Information We Collect:</strong> We may collect personal information such as your name, email address, and any other details you provide when contacting us through our website forms. We also collect non-personal information such as browser type, IP address, and pages visited for analytics purposes.</p>
+            
+            <p><strong>How We Use Your Information:</strong> The information we collect is used to respond to your inquiries, improve our website experience, and send occasional updates about our gallery (only if you've opted in). We never sell, trade, or rent your personal information to third parties.</p>
+            
+            <p><strong>Data Security:</strong> We implement industry-standard security measures to protect your personal information from unauthorized access, disclosure, or misuse. All form submissions are transmitted securely.</p>
+            
+            <p><strong>Cookies:</strong> Our website may use cookies to enhance user experience and track website analytics. You can disable cookies in your browser settings, though this may affect certain website functionalities.</p>
+            
+            <p><strong>Third-Party Services:</strong> We use Unsplash for image hosting, which may have its own privacy policies. We recommend reviewing their terms if you have concerns about image content.</p>
+            
+            <p><strong>Your Rights:</strong> You have the right to access, correct, or delete any personal information we hold about you. To exercise these rights, please contact us through our contact form.</p>
+            
+            <p><strong>Changes to This Policy:</strong> We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+            
+            <p>If you have any questions about this Privacy Policy, please don't hesitate to contact us.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ui-element">
+        <p>Copyright © 2026 Living Parallax | <a href="#" onclick="openOverlay('privacy'); return false;">Privacy</a> | Design: <a href="https://www.tooplate.com" target="_blank">Tooplate</a></p>
+    </footer>
+<script src="tooplate-living-scripts.js"></script>
+</body>
+</html>
